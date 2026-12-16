@@ -72,6 +72,8 @@ const QTONES = {
     lively: 'Lively, engaging tone that hooks the listener.', punch: 'Punchy, strong delivery, like a reveal.',
     big: 'Very expressive, theatrical, full of energy.' },
 };
+const QLANGS = ['zh', 'en', 'ja', 'ko', 'de', 'fr', 'ru', 'pt', 'es', 'it'];
+if (QW && !QLANGS.includes(V.lang)) throw new Error(`voice.engine 'qwen' does not speak voice.lang '${V.lang}' (one of ${QLANGS.join(' ')})`);
 if (QW && !V.design) throw new Error("voice.engine 'qwen' needs voice.design: the voice in words (sex, age, accent, timbre)");
 const ASR = V.lang === 'en' ? 'small.en' : 'small';
 const MARKS = Object.keys((FILM.captions || {}).marks || { '*': 1, '+': 1, '!': 1 });
@@ -169,7 +171,13 @@ if (todo.length) {
     // no offline mode: the qwen-tts load asks the Hugging Face API even when the weights are on disk
     const env = { ...process.env, HF_HOME: home(process.env.QWEN_HF_HOME) || path.join(HOME, '.venvs/qwen-tts/hf'), PYTORCH_ENABLE_MPS_FALLBACK: '1' };
     delete env.HF_HUB_OFFLINE;
-    execFileSync(home(process.env.QWEN_PYTHON) || path.join(HOME, '.venvs/qwen-tts/venv/bin/python'), ['-I', path.join(here, 'qwen_tts.py'), jobsFile], { stdio: ['ignore', 'inherit', 'ignore'], env });
+    // stderr is kept quiet on success (the package prints SoX and flash-attn notices) and shown when the run fails
+    try {
+      execFileSync(home(process.env.QWEN_PYTHON) || path.join(HOME, '.venvs/qwen-tts/venv/bin/python'), ['-I', path.join(here, 'qwen_tts.py'), jobsFile], { stdio: ['ignore', 'inherit', 'pipe'], env, encoding: 'utf8', maxBuffer: 64 << 20 });
+    } catch (e) {
+      fs.rmSync(tmp, { recursive: true, force: true });
+      throw new Error(`qwen_tts.py failed:\n${String(e.stderr || e.message).trim().split('\n').slice(-15).join('\n')}`);
+    }
   } else {
     console.log(`chatterbox ${V.model || 'mtl'}: ${todo.length} lines x ${takes} takes`);
     execFileSync(home(process.env.CHATTERBOX_PYTHON) || path.join(HOME, '.venvs/chatterbox/bin/python'), ['-I', path.join(here, 'cb_tts.py'), jobsFile],
