@@ -20,7 +20,7 @@ if os.path.isabs(_g) and os.path.isfile(_g):
     _spec.loader.exec_module(guard)
     guard.enter([j["text"] for j in jobs])
 else:
-    print(f"qwen: no guard.py at {_g}: running without machine limits", file=sys.stderr, flush=True)
+    print(f"qwen: no guard.py at {_g}: running without machine limits", flush=True)   # stdout: voice.mjs shows it live
 
 import numpy as np
 import soundfile as sf
