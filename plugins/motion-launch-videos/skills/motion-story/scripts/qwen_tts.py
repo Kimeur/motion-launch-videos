@@ -11,8 +11,10 @@ import importlib.util, json, os, sys
 
 jobs = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8") if l.strip()]
 guard = None
-_g = os.path.join(os.path.dirname(os.environ.get("HF_HOME", "").rstrip("/")), "guard.py")
-if os.path.isfile(_g):
+# only from an absolute HF_HOME: never a guard.py that happens to sit in the current folder
+_hf = os.environ.get("HF_HOME", "").rstrip("/")
+_g = os.path.join(os.path.dirname(_hf), "guard.py") if os.path.isabs(_hf) else "(HF_HOME is not an absolute path)"
+if os.path.isabs(_g) and os.path.isfile(_g):
     _spec = importlib.util.spec_from_file_location("qwen_guard", _g)
     guard = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(guard)
