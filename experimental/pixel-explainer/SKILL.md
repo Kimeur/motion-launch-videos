@@ -75,7 +75,9 @@ Use `smooth()` over the slow section so the mechanism glides through the caption
 
 ### 5. Draw the cutaway first
 
-Copy `examples/door_latch.py`, keep `frame()` and the HUD, and replace `render()`'s shapes with yours.
+Copy `examples/door_latch.py` into the user's project, keep `frame()` and the HUD, and replace `render()`'s
+shapes with yours. The copy finds the engine through the `sys.path.insert` line at its top: point that at this
+skill's `scripts/` folder from wherever the film now lives.
 [`reference/engine.md`](reference/engine.md) is the drawing API; [`reference/craft.md`](reference/craft.md) is
 how the look is built (the layer order, the extrusion trick that gives depth, dithered shading, hatching on cut
 faces, the cavity floors) and the mistakes already made once.
