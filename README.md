@@ -144,6 +144,10 @@ tools/                      sync.mjs (copies shared/ into every skill), check.mj
 .github/workflows/          check.yml (CI)
 ```
 
+## Experimental
+
+[`experimental/`](experimental/) holds skills that work but are not in the plugin yet. Today: **pixel-explainer**, a vertical pixel-art "how it works" film (hook, cutaway, slow walkthrough with callouts, real-speed replay, chiptune sound) on a Python engine of its own. See [experimental/README.md](experimental/README.md).
+
 ## For maintainers
 
 The core runtime (`shared/core.js`), the scripts (`shared/scripts/`) and the shared docs (`shared/reference/`, `shared/templates/`) have one source each. `node tools/sync.mjs` copies them into every skill, so each skill folder stays self-contained for anyone who copies just one. `node tools/check.mjs` checks that everything is in sync, the manifests and every `SKILL.md`, and that every template parses; `node tools/check.mjs --smoke` also builds each skill's demo and runs its critique and loopcheck. A change to the core changes every template built on it, so re-render the examples too (copy the template into the example's `src/`, then run the render steps of its SKILL.md); `tools/check.mjs` warns about an example whose source carries an older core. `.github/workflows/check.yml` runs `node tools/check.mjs` on every push and pull request, and `node tools/check.mjs --smoke --formats` (every template demo's critique and loopcheck at 1:1, 9:16 and 16:9) weekly and on demand from the Actions tab. To publish a release, run **Actions > Release** with the version: it tags `main` and takes the notes from `.github/release-notes/v<version>.md`, or from the version's CHANGELOG section.
