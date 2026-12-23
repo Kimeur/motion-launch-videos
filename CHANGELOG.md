@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Experimental: `pixel-explainer`.** A 15 to 25 second vertical pixel-art explainer of one mechanism: an opening scene with a character, a dive into a cutaway, a rewind, a "SLOW 50X" walkthrough in six two-line captions with blue, yellow and red signals, and a "REAL SPEED" replay, with synthesised chiptune music and effects. It runs on a Python engine (Pillow, numpy, ffmpeg) and lives in [experimental/](experimental/), outside the plugin and its checks, until it is ported to the shared core. Its example explains why a door clicks shut.
+
 ## 2.3.0
 
 A thirteenth style: second-person story shorts.
